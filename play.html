@@ -1,0 +1,33 @@
+<!doctype html>
+<html class="js">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Jackbox</title>
+    <style>
+      html,
+      body,
+      #app {
+        margin: 0;
+        height: 100%;
+        min-height: 100%;
+        background: #171522;
+        color: #fff;
+      }
+      #loading {
+        font: 14px system-ui;
+        text-align: center;
+        padding: 35vh 20px;
+      }
+    </style>
+    <script src="/localbox/controller/language.js"></script>
+    <script src="/localbox/controller/play.js" defer></script>
+  </head>
+  <body>
+    <div id="loading" role="status">Подключаем контроллер…</div>
+    <div id="app"></div>
+  </body>
+</html>

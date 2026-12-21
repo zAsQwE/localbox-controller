@@ -1,0 +1,276 @@
+:root {
+  color-scheme: dark;
+  font-family: Helvetica, Arial, sans-serif;
+  background: #07131e;
+  color: #f3f4f6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+[hidden] {
+  display: none !important;
+}
+button:focus-visible {
+  outline: 3px solid #8692ff;
+  outline-offset: 4px;
+}
+.lb-header {
+  height: 63px;
+  background: #4254f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb-tv-logo {
+  display: block;
+  width: 230px;
+  height: 44px;
+  object-fit: contain;
+  color: #fff;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 900;
+}
+.lb-main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 27px 26px 40px;
+}
+.lb-join-form label {
+  display: block;
+  padding: 0 16px;
+  margin: 0 0 13px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.lb-join-form input:not([type="checkbox"]),
+.lb-join-form select {
+  display: block;
+  width: 100%;
+  height: 55px;
+  border: 1px solid #364253;
+  border-radius: 17px;
+  background: #202c3a;
+  color: #f1f3f5;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 11px 16px;
+  outline: none;
+}
+.lb-join-form input::placeholder {
+  color: #8c939e;
+  opacity: 1;
+}
+.lb-join-form input:focus,
+.lb-join-form select:focus {
+  border-color: #7d89ff;
+  box-shadow: 0 0 0 2px #4254f433;
+}
+.lb-code {
+  text-transform: uppercase;
+}
+.lb-name-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 21px;
+}
+.lb-code-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lb-code-label > label {
+  flex: 0 0 auto;
+  padding-right: 0;
+}
+.lb-name-label > span {
+  padding-right: 16px;
+  margin-bottom: 13px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.lb-primary {
+  display: block;
+  width: 88%;
+  min-height: 63px;
+  margin: 32px auto 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 17px;
+  background: #4254f4;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+}
+.lb-primary:hover:not(:disabled) {
+  background: #5263ff;
+}
+.lb-primary:active:not(:disabled) {
+  background: #3546d8;
+}
+.lb-room-details {
+  margin-top: 21px;
+}
+.lb-room-name {
+  min-width: 0;
+  max-width: 50%;
+  margin: 0 16px 13px 0;
+  color: #a4acb7;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+.lb-join-form select {
+  padding-right: 34px;
+  text-overflow: ellipsis;
+}
+.lb-join-form select:disabled {
+  color: #8c939e;
+  opacity: 1;
+}
+#password-label:not([hidden]) {
+  margin-top: 21px;
+}
+.lb-error {
+  padding: 12px 16px;
+  margin: 18px 0 0;
+  color: #ffb0b6;
+  background: #371e2a;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.lb-footer {
+  text-align: center;
+  padding-top: 55px;
+}
+.lb-games-logo {
+  display: block;
+  width: 270px;
+  max-width: 80%;
+  height: auto;
+  margin: 0 auto 21px;
+}
+.lb-footer p {
+  max-width: 440px;
+  margin: 0 auto;
+  color: #8e97a4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lb-local-label {
+  display: block;
+  margin-top: 9px;
+  color: #657280;
+  font-size: 12px;
+}
+.lb-playing .lb-header,
+.lb-playing .lb-main {
+  display: none;
+}
+.lb-play-view {
+  position: fixed;
+  inset: 0;
+  background: #07131e;
+}
+#game-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .lb-header {
+    height: 54px;
+  }
+  .lb-tv-logo {
+    width: 205px;
+    height: 39px;
+  }
+  .lb-main {
+    padding: 25px 20px 34px;
+  }
+  .lb-join-form label {
+    font-size: 18px;
+    padding-left: 12px;
+    margin-bottom: 10px;
+  }
+  .lb-join-form input:not([type="checkbox"]),
+  .lb-join-form select {
+    height: 53px;
+    padding: 11px 14px;
+    font-size: 20px;
+    border-radius: 14px;
+  }
+  .lb-name-label {
+    margin-top: 21px;
+  }
+  .lb-name-label > span {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .lb-primary {
+    min-height: 58px;
+    font-size: 22px;
+    margin-top: 30px;
+    border-radius: 14px;
+  }
+  .lb-room-name {
+    font-size: 12px;
+    margin-bottom: 10px;
+    margin-right: 12px;
+  }
+  .lb-footer {
+    padding-top: 45px;
+  }
+  .lb-games-logo {
+    width: 250px;
+  }
+  .lb-footer p {
+    max-width: 310px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .lb-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .lb-join-form input:not([type="checkbox"]),
+  .lb-join-form select {
+    font-size: 17px;
+  }
+}
+
+.lb-primary:disabled {
+  background: #202c3a;
+  color: #f3f4f6;
+  opacity: 1;
+  cursor: default;
+}

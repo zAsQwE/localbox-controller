@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#4254f4" />
+    <title>Jackbox</title>
+    <link rel="stylesheet" href="/localbox/controller/style.css" />
+    <script src="/localbox/controller/language.js"></script>
+    <script src="/localbox/controller/app.js" defer></script>
+  </head>
+  <body>
+    <div id="shell" class="lb-shell">
+      <header class="lb-header">
+        <img
+          class="lb-tv-logo"
+          src="/localbox/controller/branding/tv.svg"
+          alt="jackbox.tv"
+          width="230"
+          height="44"
+        />
+      </header>
+      <main id="join-view" class="lb-main">
+        <form id="join-form" class="lb-join-form" novalidate>
+          <div class="lb-code-label">
+            <label for="code" data-i18n="roomCode">КОД КОМНАТЫ</label>
+            <span id="room-name" class="lb-room-name" hidden></span>
+          </div>
+          <input
+            id="code"
+            class="lb-code"
+            name="code"
+            placeholder="ВВЕДИТЕ КОД КОМНАТЫ"
+            maxlength="24"
+            autocapitalize="characters"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            required
+            aria-describedby="join-error"
+          />
+          <div class="lb-name-label">
+            <label for="name" data-i18n="yourName">ИМЯ</label
+            ><span id="name-count" aria-live="polite">24</span>
+          </div>
+          <input
+            id="name"
+            name="name"
+            placeholder="ВАШЕ ИМЯ"
+            maxlength="24"
+            autocomplete="nickname"
+            autocorrect="off"
+            required
+          />
+          <div id="room-details" class="lb-room-details">
+            <label for="variant" data-i18n="translation">ВЕРСИЯ</label>
+            <select id="variant" disabled>
+              <option data-i18n="waitingCode">ОЖИДАНИЕ КОДА</option>
+            </select>
+            <label
+              id="password-label"
+              for="password"
+              data-i18n="password"
+              hidden
+              >ПАРОЛЬ КОМНАТЫ</label
+            >
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              hidden
+            />
+          </div>
+          <p id="join-error" class="lb-error" role="alert" hidden></p>
+          <button id="join-button" class="lb-primary" type="submit">
+            <span data-i18n="join">ИГРАТЬ</span>
+          </button>
+        </form>
+        <footer class="lb-footer">
+          <img
+            class="lb-games-logo"
+            src="/localbox/controller/branding/games.svg"
+            alt="Jackbox Games"
+            width="270"
+            height="75"
+          />
+          <p data-i18n="assetRights">
+            Все права на игровые ассеты принадлежат Jackbox Games.
+          </p>
+          <span class="lb-local-label">Jackbox</span>
+        </footer>
+      </main>
+      <main id="play-view" class="lb-play-view" hidden>
+        <iframe
+          id="game-frame"
+          title="Jackbox"
+          allow="camera; microphone; autoplay; fullscreen"
+        ></iframe>
+      </main>
+    </div>
+  </body>
+</html>
