@@ -8710,11 +8710,7 @@ var _ue = yk((yue, UA) => {
         clearAutoMarkTimeout() {
             !this.autoMarkTimeout || (window.clearTimeout(this.autoMarkTimeout), delete this.autoMarkTimeout)
         }
-        async send(e) {
-            if (!this.client) return;
-            const n = await this.sendToEcast();
-            n && await this.sendToSlack(n, e)
-        }
+        async send(e) { /* External debug and feedback delivery is disabled in LocalBox. */ return false; }
         getSendData() {
             return {
                 appTag: this.room.appTag,
@@ -8733,107 +8729,8 @@ var _ue = yk((yue, UA) => {
                 }
             }
         }
-        async sendToEcast() {
-            const e = this.getSendData();
-            try {
-                const r = await (await fetch("https://ecast.jackboxgames.com/api/v2/controller/state", {
-                    method: "POST",
-                    body: JSON.stringify(e)
-                })).json();
-                if (!r.body || !r.body.url) return console.warn(r), null;
-                const i = r.body.url.split("/"),
-                    s = i[i.length - 1].replace(".json", ""),
-                    o = i[i.length - 2];
-                return {
-                    json: r.body.url,
-                    dev: `https://dev.jackbox.tv/debug/cloud/${o}/${s}/`,
-                    local: `http://localhost:9090/debug/cloud/${o}/${s}/`
-                }
-            } catch (n) {
-                return console.error("[Debug] sendToEcast", n), null
-            }
-        }
-        async sendToSlack(e, n) {
-            var u;
-            if (!this.room || !this.client) return;
-            const r = Fp(this.room.appTag),
-                i = this.items.length - this.markerCount,
-                s = `${this.markerCount} ${this.markerCount===1?"marker":"markers"}`,
-                o = `${i} ${i===1?"entity":"entities"}`,
-                c = [{
-                    type: "mrkdwn",
-                    text: `${this.client.role}:${this.client.id}`
-                }, {
-                    type: "mrkdwn",
-                    text: `*Version:* ${window.tv.manifest.loader.version}`
-                }, {
-                    type: "mrkdwn",
-                    text: `*Domain:* ${window.location.hostname}`
-                }];
-            try {
-                const h = "https://hooks.slack.com/services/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",
-                    g = `*${(u=r==null?void 0:r.name)!=null?u:this.room.appTag} :${this.room.appTag}:* (${s}, ${o}) 
-
- From: ${this.client.name},
-${n}`,
-                    m = [{
-                        type: "section",
-                        text: {
-                            type: "mrkdwn",
-                            text: g
-                        }
-                    }, {
-                        type: "context",
-                        elements: c
-                    }, {
-                        type: "actions",
-                        elements: [{
-                            type: "button",
-                            action_id: "actionId-0",
-                            url: e.json,
-                            text: {
-                                type: "plain_text",
-                                text: "JSON",
-                                emoji: !0
-                            }
-                        }, {
-                            type: "button",
-                            action_id: "actionId-3",
-                            url: e.local,
-                            text: {
-                                type: "plain_text",
-                                text: "localhost:9090",
-                                emoji: !0
-                            }
-                        }, {
-                            type: "button",
-                            action_id: "actionId-1",
-                            url: e.dev,
-                            text: {
-                                type: "plain_text",
-                                text: "dev.jackbox.tv",
-                                emoji: !0
-                            }
-                        }]
-                    }],
-                    _ = {
-                        unfurl_links: !1,
-                        blocks: m
-                    };
-                if (this.room) {
-                    _.icon_emoji = this.room.appTag;
-                    const w = Fp(this.room.appTag);
-                    _.username = `DebugRecorder ${w?w.name:this.room.appTag}`
-                }
-                const y = await (await fetch(h, {
-                    method: "POST",
-                    body: JSON.stringify(_)
-                })).text();
-                Bp("[Debug] sendToSlack", y)
-            } catch (h) {
-                console.error("[Debug] sendToSlack", h)
-            }
-        }
+        async sendToEcast() { return null; }
+        
         download(e) {
             var o, c;
             const n = e != null ? e : `${(c=(o=this.room)==null?void 0:o.appTag)!=null?c:"unknown"}-debug`,
@@ -10194,110 +10091,9 @@ ${n}`,
             if ((r = (n = e.player) == null ? void 0 : n.content) != null && r.text) return (s = (i = e.player) == null ? void 0 : i.content) == null ? void 0 : s.text;
             if ((c = (o = e.content) == null ? void 0 : o.content) != null && c.text) return (h = (u = e.content) == null ? void 0 : u.content) == null ? void 0 : h.text
         }
-        static async send(e) {
-            const n = {
-                appTag: e.room.appTag,
-                state: {
-                    appTag: e.room.appTag,
-                    name: e.name,
-                    role: e.role,
-                    code: e.room.code,
-                    message: e.message,
-                    vibe: e.vibe,
-                    state: e.values
-                }
-            };
-            try {
-                const r = await this.sendToEcast(n);
-                await this.sendToSlack(r, e)
-            } catch (r) {
-                console.error(r)
-            }
-        }
-        static async sendToEcast(e) {
-            return (await (await fetch("https://ecast.jackboxgames.com/api/v2/controller/state", {
-                method: "POST",
-                body: JSON.stringify(e)
-            })).json()).body.url
-        }
-        static async sendToSlack(e, n) {
-            var g;
-            const r = Fp(n.room.appTag),
-                i = {
-                    TV_ADROLL_ADVERTISABLE_ID: "WN335VM7RVAMPDZAOWMIHP",
-                    TV_ADROLL_PIXEL_ID: "WN335VM7RVAMPDZAOWMIHP",
-                    TV_CDN_IMAGES_URL: "https://s3.amazonaws.com/static.jackboxgames.com/game-images",
-                    TV_DEBUG: "false",
-                    TV_DOMAINS: "https://dev.jackbox.tv,https://qa.jackbox.tv,https://jackbox.ru,https://tinyshirts.jackboxgames.com",
-                    TV_ECAST: "ecast.jackboxgames.com",
-                    TV_GA_STREAM_ID: "3795853220",
-                    TV_GA_MEASUREMENT_ID: "G-MLNW02WCS5",
-                    TV_S3_BUNDLES: "https://bundles.jackbox.tv",
-                    TV_S3_DEBUG: "https://jbg-ops.s3.amazonaws.com",
-                    TV_SENTRY_ALLOWED_URLS: "/(http|https):\\/\\/(\\S*\\.)?jackbox\\.tv/i",
-                    TV_SENTRY_DSN: "https://bb026273d98c4b99ab11c1de369f521f@o420318.ingest.sentry.io/6387933",
-                    TV_SENTRY_RATE: "0.2",
-                    TV_SLACK_DEBUG: "https://hooks.slack.com/services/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",
-                    TV_TWITCH_CLIENT_ID: "yn2iepd23vskpmkzgeg2lkfsct7gsc",
-                    BASE_URL: "https://bundles.jackbox.tv/main/pp9-range-game/",
-                    MODE: "production",
-                    DEV: !1,
-                    PROD: !0
-                }.TV_SLACK_FEEDBACK;
-            if (!i) return;
-            const s = {
-                    good: ":large_green_circle:",
-                    meh: ":large_yellow_circle:",
-                    bad: ":red_circle:"
-                },
-                c = `${(g=r==null?void 0:r.name)!=null?g:n.room.appTag} :${n.room.appTag}: 
-
- From: ${n.name},
-${n.message}`,
-                u = [];
-            n.vibe && n.vibe !== "none" && u.push({
-                type: "plain_text",
-                text: `${s[n.vibe]} ${n.vibe.toUpperCase()} Vibes`,
-                emoji: !0
-            }), n.content && u.push({
-                type: "plain_text",
-                text: `Content: ${n.content}`,
-                emoji: !0
-            });
-            const d = {
-                blocks: [{
-                    type: "section",
-                    text: {
-                        type: "mrkdwn",
-                        text: c
-                    }
-                }, {
-                    type: "context",
-                    elements: u
-                }, {
-                    type: "actions",
-                    elements: [{
-                        type: "button",
-                        action_id: "actionId-0",
-                        url: e,
-                        text: {
-                            type: "plain_text",
-                            text: "View Game State JSON",
-                            emoji: !0
-                        }
-                    }]
-                }]
-            };
-            try {
-                const _ = await (await fetch(i, {
-                    method: "POST",
-                    body: JSON.stringify(d)
-                })).text();
-                Bp("[Feedback] sendToSlack", _)
-            } catch (m) {
-                console.error("[Feedback] sendToSlack", m)
-            }
-        }
+        static async send(e) { /* External debug and feedback delivery is disabled in LocalBox. */ return false; }
+        static async sendToEcast(e) { return null; }
+        
     }
     const wl = class {
         constructor(e, n) {
@@ -18963,7 +18759,7 @@ function print() { __p += __j.call(arguments, '') }
                     if (t.config.globalProperties.$debugRecorder = new R4(e.client, e.room), !t.config.globalProperties.$showModal) {
                         console.warn("[debugPlugin] Sending debug and feedback messages is disabled be the modalPlugin is not used.");
                         return
-                    }(!Wt.isProduction || Wt.getQueryParam("feedback")) && t.component("Debug", DZ), new sq(() => {
+                    }(!Wt.isProduction || Wt.getQueryParam("feedback")) && t.component("Debug", {render:()=>null}), new sq(() => {
                         t.config.globalProperties.$showModal(WO)
                     })
                 }
